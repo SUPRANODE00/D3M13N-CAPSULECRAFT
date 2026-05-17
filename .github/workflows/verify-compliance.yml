@@ -11,7 +11,7 @@ jobs:
         with: { python-version: "3.11" }
       - name: Execute Legal Audit Verification Loop
         run: |
-          python -c "
+          python3 -c "
           import json, glob, sys
           manifests = glob.glob(\"trust_registry/member_*.json\")
           if not manifests: sys.exit(0)

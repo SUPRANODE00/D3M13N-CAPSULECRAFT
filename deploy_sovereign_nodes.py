@@ -1,35 +1,10 @@
 #!/usr/bin/env python3
-"""
-Luciio Sovereign Umbrella Trust - Automated Onboarding & Compliance Engine
-File: deploy_sovereign_nodes.py
-Document Ref: LSOUT-MEMBER-OPS-v2
-"""
 import json, os, hashlib, subprocess
 from datetime import datetime, timezone
-NDA_LEGAL_TEXT = """
-====================================================================
-LUCIIO SOVEREIGN UMBRELLA TRUST - MUTUAL NDA CLAUSE (v2)
-====================================================================
-Confidential Information explicitly shields all technical capsule
-architectures, Capsulecraft engineering schemata, phase-locked loop (PLL)
-packet tracking mechanics, high-frequency telemetry structures (The Vinculum Project),
-mDNS traffic captures, carrier-grade NAT topology fingerprints, and pattern-centric data
-embeddings. External transmission, extraction, or utilization outside the sovereign
-namespace without written Tier 1 management consensus is strictly prohibited.
-====================================================================
-"""
-POA_LEGAL_TEXT = """
-====================================================================
-LUCIIO SOVEREIGN UMBRELLA TRUST - SOVEREIGN POA CLAUSE (v2)
-====================================================================
-The Member hereby grants the Primary Trustee, Erik Ivan Rivera, acting on
-behalf of the Luciio Sovereign Umbrella Trust, a limited Sovereign Power of
-Attorney. This authority is explicitly bounded to programmatic smart contract
-execution, verification and auditing of Git-based cryptographic identities,
-telemetry validation loops, namespace integrity enforcement, and automated
-asset protection protocols during active node alignment or trust-termination events.
-====================================================================
-"""
+
+NDA_LEGAL_TEXT = "LUCIIO SOVEREIGN UMBRELLA TRUST - MUTUAL NDA CLAUSE (v2)"
+POA_LEGAL_TEXT = "LUCIIO SOVEREIGN UMBRELLA TRUST - SOVEREIGN POA CLAUSE (v2)"
+
 class SovereignRegistryEngine:
     def __init__(self, target_dir="trust_registry"):
         self.target_dir = target_dir
@@ -53,7 +28,6 @@ class SovereignRegistryEngine:
             "telemetry_verification_hash": bio_signature,
             "compliance_matrix": {"NDA_signature_state": "VERIFIED_AND_BOUND", "POA_authority_state": "GRANTED_LIMITED_POWERS"},
             "epoch_timestamp": int(datetime.now(timezone.utc).timestamp()),
-            "legal_metadata": {"nda_clause_hash": hashlib.sha256(NDA_LEGAL_TEXT.encode()).hexdigest(), "poa_clause_hash": hashlib.sha256(POA_LEGAL_TEXT.encode()).hexdigest()},
             "status": "ACTIVE_NODE_PROVISIONED"
         }
         with open(full_path, "w") as out_file: json.dump(manifest_data, out_file, indent=4)
@@ -61,3 +35,13 @@ class SovereignRegistryEngine:
         return full_path
     def auto_commit_node(self, file_path):
         try:
+            subprocess.run(["git", "add", file_path], check=True, capture_output=True)
+            commit_msg = f"core: anchor sovereign compliance manifest for node {os.path.basename(file_path)}"
+            subprocess.run(["git", "commit", "-m", commit_msg], check=True, capture_output=True)
+            print("[+] Local Git tree synchronized.")
+        except Exception as e: print(f"[!] Git error: {e}")
+
+if __name__ == "__main__":
+    engine = SovereignRegistryEngine()
+    generated = engine.deploy_manifest("SUPRANODE00", "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", True, True)
+    if generated: engine.auto_commit_node(generated)
