@@ -1,0 +1,24 @@
+name: Trust Core Compliance Audit
+on:
+  push: { paths: ["trust_registry/member_*.json"] }
+  pull_request: { paths: ["trust_registry/member_*.json"] }
+jobs:
+  verify-node-integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Execute Legal Audit Verification Loop
+        run: |
+          python -c "
+          import json, glob, sys
+          manifests = glob.glob(\"trust_registry/member_*.json\")
+          if not manifests: sys.exit(0)
+          for path in manifests:
+              with open(path) as f: p = json.load(f)
+              m = p.get(\"compliance_matrix\", {})
+              if m.get(\"NDA_signature_state\") != \"VERIFIED_AND_BOUND\" or m.get(\"POA_authority_state\") != \"GRANTED_LIMITED_POWERS\":
+                  print(f\"[CRITICAL] Check failed: {path}\"); sys.exit(1)
+          print(\"[SUCCESS] Codebase complies with Trust LSOUT-MEMBER-OPS-v2 directives.\")
+          "
