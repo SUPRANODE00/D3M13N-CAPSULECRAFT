@@ -1,29 +1,29 @@
 name: Continuous Compliance & Workflow Guards
-
 on:
-  push:
+on:ush:
+  push:nches: [ main ]
     branches: [ main ]
-  pull_request:
+  pull_request: main ]
     branches: [ main ]
-
 jobs:
-  validate-nodes:
+jobs:idate-nodes:
+  validate-nodes:-hosted
     runs-on: self-hosted
-    
     steps:
+    steps:me: Checkout Source Array
       - name: Checkout Source Array
         uses: actions/checkout@v4
-
       - name: Verify Python Environment Execution
-        run: |
+      - name: Verify Python Environment Execution
+        run: | "[*] System Architecture: $(uname -m)"
           echo "[*] System Architecture: $(uname -m)"
           python3 --version
-
       - name: Audit Core Telemetry Dependencies
-        run: |
+      - name: Audit Core Telemetry Dependencies
+        run: |on3 -c "import math, socket, time, json, os; print('[+] System core libraries v
           python3 -c "import math, socket, time, json, os; print('[+] System core libraries verified.')"
-
       - name: Validate PLL Core Sockets & Signal Arrays
-        run: |
-          python3 verify_pll.py
+      - name: Validate PLL Core Sockets & Signal Arrays
+        run: |on3 verify_pll.py
+          python3 verify_pll.pynostic.py
           python3 envelope_diagnostic.py
