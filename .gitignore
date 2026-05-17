@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Sovereign internals / trade secrets
 secret_*.cfg
 private_*.cfg
@@ -11,3 +12,22 @@ logs/matrix_runtime.status
 actions-runner/
 telemetry_logs/
 main
+=======
+*
+!trust_registry/
+!trust_registry/**
+!.github/
+!.github/**
+!deploy_sovereign_nodes.py
+!.gitignore
+!mesh_envelope_oscillator.py
+!mesh_envelope_tracker.py
+!pll_mesh.py
+!signal_pll.py
+!verify_pll.py
+!earth_node_server.py
+!post_collective.py
+!kml_geofence_gateway.py
+!envelope_diagnostic.py
+!radius_shield.py
+>>>>>>> 71c28ee (meta: provision gitignore constraints to boundary home directory architecture)
