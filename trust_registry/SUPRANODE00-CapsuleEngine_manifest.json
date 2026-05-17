@@ -1,0 +1,10 @@
+{
+    "identity_signature": "SUPRANODE00-CapsuleEngine",
+    "public_key_sha256": "SHA256:eXl+PmKcMjvQAlevI8STMgHCasJqFXrU+/E9hQLehb4",
+    "compliance_metrics": {
+        "isolation_boundary": "HIGH",
+        "hardware_isolation": "UNPRIVILEGED_PROOT",
+        "network_shielding": "ACTIVE_MDNS_FILTER"
+    },
+    "trusted_status": true
+}
