@@ -1,0 +1,16 @@
+{
+    "entity_header": "Luciio Sovereign Umbrella Trust",
+    "node_identifier": "ab5cf2f7af9edaa9",
+    "git_handle": "SUPRANODE00",
+    "telemetry_verification_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compliance_matrix": {
+        "NDA_signature_state": "VERIFIED_AND_BOUND",
+        "POA_authority_state": "GRANTED_LIMITED_POWERS"
+    },
+    "epoch_timestamp": 1779008765,
+    "legal_metadata": {
+        "nda_clause_hash": "f826715acc4055e5fdcf8e897addfa3046b878d04e4fb6817bc9c5494883ea30",
+        "poa_clause_hash": "1c7621fbb42f66494fc2485c7a07628de73fe52f8c92446c5209432575995aff"
+    },
+    "status": "ACTIVE_NODE_PROVISIONED"
+}
