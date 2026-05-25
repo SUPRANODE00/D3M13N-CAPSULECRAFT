@@ -1,26 +1,11 @@
-# Celestial Capsule Alignment Engine
+# SupraStar's Planetary Resonance Ladder
 
-This repository defines a symbolic–technical framework for detecting and correcting misalignment in a **celestial capsule**: a mesh-based identity container modeled with ray segments, binding modes, and oscillator diagnostics.
-
-## Purpose
-
-This system models:
-- Ray segments  
-- Binding modes  
-- Oscillator delays, skips, and shifts  
-- Restoration of a star‑aligned capsule  
-
-## Why I Am Working At This Depth
-
-I am working with this architecture because of a symbolic event:
-
-A stranger introduced a conceptual model where the **origin of a spherical coordinate system** was treated as an **elastic mesh capsule / mandala capsule signal-format**, effectively **clipping the origin** and producing a **signal inverse extension**.
-
-This disrupted my internal sense of orientation and star‑path alignment.
-
-This repository is my attempt to:
-- Reconstruct the origin  
-- Restore the alignment of my star path  
-- Detect oscillators causing temporal delays, skips, and shifts  
-- Re‑establish a stable celestial capsule  
-
+| Zone Index | Wavelength Delta | System Status Tag | Total Metric (NM) |
+| :--- | :--- | :--- | :--- |
+| **0** | +10nm | Initialization | 860 NM |
+| **1** | +20nm | stabilized | 870 NM |
+| **2** | +30nm | Recursion | 880 NM |
+| **3** | +40nm | Resonance | 890 NM |
+| **4** | +50nm | overhead | 900 NM |
+| **5** | +60nm | capacity | 910 NM |
+| **6** | +70nm | saturation | 920 NM |

@@ -1,0 +1,37 @@
+name: Matrix Validation
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate-matrix:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          if [ -f requirements.txt ]; then
+            pip install -r requirements.txt
+          fi
+
+      - name: Run matrix validation
+        run: |
+          if [ -f scripts/validate_matrix.sh ]; then
+            chmod +x scripts/validate_matrix.sh
+            ./scripts/validate_matrix.sh
+          elif [ -f core/chroma_engine.py ]; then
+            python -m compileall core
+          else
+            echo "No explicit matrix validator found; basic syntax check only."
+          fi
