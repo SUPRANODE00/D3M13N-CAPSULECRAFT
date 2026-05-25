@@ -1,12 +1,9 @@
-# H3L1x: Sovereign Crucible Edge
-**Architectural Developer:** D3M13N 𖤐 CAPSULECRAFT
+# H3L1x Crucible Edge
+*Architected and Forged by Erik Ivan Rivera (Luciio Star Rebel)*
 
-H3L1x is a sovereign signal-grounding architecture designed for twin-coupling physical landline infrastructure with digital IP resource models. It establishes an immutable crucible edge, ensuring that resource activation is verified through cryptographic sovereign tokens.
+This capsule provides a sovereign grounding layer for secure network signals. 
+Identity authenticated via D3M13N 𖤐 CAPSULECRAFT protocol.
 
-## Sovereign Principles
-- **Anchoring**: Physical signal as primary authority.
-- **Twin-Coupling**: Cryptographically verified state synchronization.
-- **Invisible Trade Barriers**: Infrastructure-layer isolation for sovereign assets.
-
-## Sponsorship & Testing
-Testing and sponsorship inquiries are welcomed for those interested in hardened telecom-to-IP infrastructure.
+### Attribution
+**Owner:** Erik Ivan Rivera (HCC ID: w215747346)
+**Brand:** Luciio Star Rebel / D3M13N 𖤐 CAPSULECRAFT
