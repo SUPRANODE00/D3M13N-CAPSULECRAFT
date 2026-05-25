@@ -1,0 +1,11 @@
+name: H3L1x Forge CI
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Build H3L1x Capsule
+        run: docker build -t h3l1x-capsule .
