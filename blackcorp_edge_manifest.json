@@ -1,0 +1,147 @@
+{
+  "graph": {
+    "id": "matrix_boundary_v1",
+    "label": "Rainbow Rainman Matrix Overlay",
+    "metadata": {
+      "compiler": "Luciio Sovereign Trust Core Engine",
+      "boundary_scope": "/19"
+    },
+    "nodes": {
+      "node_root_0": {
+        "label": "blackcorp.me",
+        "type": "anchor_domain",
+        "properties": {
+          "endpoint_uri": "https://blackcorp.me",
+          "resolution_strategy": "dynamic_mesh_seed"
+        }
+      },
+      "node_ext_resource_1": {
+        "label": "Continuity Kernel Log Pipe",
+        "type": "external_resource_model",
+        "properties": {
+          "file_target": "./node_inventory.log",
+          "ipc_binding": "node-bind://172.20.11.254"
+        }
+      },
+      "node_edge_telemetry_2": {
+        "label": "Signal Processor Array",
+        "type": "hardware_enclave",
+        "properties": {
+          "vector_stream": "ws://blackcorp.me:8080/evoked_mesh"
+        }
+      },
+      "node_discovered_0": {
+        "label": "Discovered Matrix Node: 172.20.10.1",
+        "type": "edge_polarity_node",
+        "properties": {
+          "ipc_binding": "node-bind://172.20.10.1",
+          "status": "active"
+        }
+      },
+      "node_discovered_1": {
+        "label": "Discovered Matrix Node: 172.20.11.109",
+        "type": "edge_polarity_node",
+        "properties": {
+          "ipc_binding": "node-bind://172.20.11.109",
+          "status": "active"
+        }
+      },
+      "node_discovered_2": {
+        "label": "Discovered Matrix Node: 172.20.11.114",
+        "type": "edge_polarity_node",
+        "properties": {
+          "ipc_binding": "node-bind://172.20.11.114",
+          "status": "active"
+        }
+      },
+      "node_discovered_3": {
+        "label": "Discovered Matrix Node: 172.20.11.117",
+        "type": "edge_polarity_node",
+        "properties": {
+          "ipc_binding": "node-bind://172.20.11.117",
+          "status": "active"
+        }
+      },
+      "node_discovered_4": {
+        "label": "Discovered Matrix Node: 172.20.13.133",
+        "type": "edge_polarity_node",
+        "properties": {
+          "ipc_binding": "node-bind://172.20.13.133",
+          "status": "active"
+        }
+      }
+    },
+    "edges": [
+      {
+        "source": "node_root_0",
+        "target": "node_ext_resource_1",
+        "relation": "resource_allocation",
+        "metadata": {
+          "polarity": 1,
+          "weight": 0.95,
+          "binding_protocol": "strict_sync"
+        }
+      },
+      {
+        "source": "node_ext_resource_1",
+        "target": "node_edge_telemetry_2",
+        "relation": "telemetry_feedback_loop",
+        "metadata": {
+          "polarity": -1,
+          "weight": 0.42,
+          "binding_protocol": "asynchronous_inhibit"
+        }
+      },
+      {
+        "source": "node_ext_resource_1",
+        "target": "node_discovered_0",
+        "relation": "evoked_mesh_stream",
+        "metadata": {
+          "polarity": 1,
+          "weight": 0.88,
+          "binding_protocol": "asynchronous_stream"
+        }
+      },
+      {
+        "source": "node_ext_resource_1",
+        "target": "node_discovered_1",
+        "relation": "evoked_mesh_stream",
+        "metadata": {
+          "polarity": 1,
+          "weight": 0.88,
+          "binding_protocol": "asynchronous_stream"
+        }
+      },
+      {
+        "source": "node_ext_resource_1",
+        "target": "node_discovered_2",
+        "relation": "evoked_mesh_stream",
+        "metadata": {
+          "polarity": 1,
+          "weight": 0.88,
+          "binding_protocol": "asynchronous_stream"
+        }
+      },
+      {
+        "source": "node_ext_resource_1",
+        "target": "node_discovered_3",
+        "relation": "evoked_mesh_stream",
+        "metadata": {
+          "polarity": 1,
+          "weight": 0.88,
+          "binding_protocol": "asynchronous_stream"
+        }
+      },
+      {
+        "source": "node_ext_resource_1",
+        "target": "node_discovered_4",
+        "relation": "evoked_mesh_stream",
+        "metadata": {
+          "polarity": 1,
+          "weight": 0.88,
+          "binding_protocol": "asynchronous_stream"
+        }
+      }
+    ]
+  }
+}
