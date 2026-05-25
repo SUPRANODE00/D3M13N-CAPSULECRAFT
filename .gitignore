@@ -30,4 +30,8 @@ main
 !kml_geofence_gateway.py
 !envelope_diagnostic.py
 !radius_shield.py
+<<<<<<< HEAD
 >>>>>>> 71c28ee (meta: provision gitignore constraints to boundary home directory architecture)
+=======
+.env
+>>>>>>> 66d1895 (Initial commit: Add sovereign grounding module and router structure)
