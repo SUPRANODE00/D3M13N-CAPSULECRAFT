@@ -4,7 +4,7 @@ import os
 
 def load_matrix_endpoints():
     try:
-        with open("blackcorp_edge_manifest.json", r") as f:
+        with open("blackcorp_edge_manifest.json", "r") as f:
             data = json.load(f)
         nodes = data.get("graph", {}).get("nodes", {})
         return [v["properties"]["ipc_binding"] for k, v in nodes.items() if "ipc_binding" in v.get("properties", {})]
@@ -13,4 +13,33 @@ def load_matrix_endpoints():
         return []
 
 def stream_pipeline():
-    print("*ÞrÒ6öçF–çV—G’¶W&æVÂÆör—R7–æ6‡&öæ—¦F–öâFVÖöâ7F—fRâ"¢VæGö–çG2ÒÆöEöÖG&•…öVæGö–çG2‚¢&–çB†B/	ÙJR&÷VæBFò¶ÆVâ†VæGö–çG2—ÒÖG&—‚VæGö–çG2f–ÇV6––òG'W7B6÷&RVæv–æRâ"¢F&vWEöÆörÒ"âöæöFUö–çfVçF÷'’æÆör ¢–bæ÷B÷2çF‚æW†—7G2‡F&vWEöÆör“ ¢v—F‚÷Vâ‡F&vWEöÆörÂ'r"’2c¢bçw&—FR‚/	ÙˆÒ–æ—F–Æ—¦F–öâÆör6†V6·ö–çBåÆâ"¢v—F‚÷Vâ‡F&vWEöÆörÂ'""’2c ¢bç6VV²ƒÂ÷2å4TTµôTäB¢G'“ ¢v†–ÆRG'VS ¢Æ–æRÒbç&VFÆ–æR‚¢–bæ÷BÆ–æS ¢F–ÖRç6ÆVWƒãR¢6öçF–çVP¢6ÆVåöÆ–æRÒÆ–æRç7G&—‚¢–b6ÆVåöÆ–æS ¢&–çB†B/	Ùˆ7–æ6–ær6¶WB²¶6ÆVåöÆ–æU³£C×ÒâââÒÓâF—7G&–'WFVBw&–B"¢W†6WB¶W–&ö&D–çFW''WC ¢&–çB‚%Æâò6öçF–çV—G’¶W&æVÂ—R7–æ26WVVæ6R7W7VæFVB6fVÇ’â" ¦–bõöæÖUõòÓÒuõöÖ–åõòs ¢7G&VÕõ÷—VÆ–æR‚
+    print("âš¡ Continuity Kernel Log Pipe Synchronization Daemon Active.")
+    endpoints = load_matrix_endpoints()
+    print(f"ðŸ”— Bound to {len(endpoints)} matrix endpoints via Luciio Trust Core Engine.")
+    
+    target_log = "./node_inventory.log"
+    if not os.path.exists(target_log):
+        with open(target_log, "w") as f:
+            f.write("ðŸ” Initialization log checkpoint.\n")
+
+    with open(target_log, "r") as f:
+        f.seek(0, os.SEEK_END)  # Start tailing live input
+        try:
+            while True:
+                line = f.readline()
+                if not line:
+                    time.sleep(0.5)
+                    continue
+                clean_line = line.strip()
+                if clean_line:
+                    payload = {
+                        "timestamp": time.time(),
+                        "log_vector": clean_line,
+                        "routing_scope": "/19"
+                    }
+                    print(f"ðŸš€ Syncing packet [ {clean_line[:40]}... ] -> Distributed Grid")
+        except KeyboardInterrupt:
+            print("\nðŸ›‘ Continuity Kernel Pipe sync sequence suspended safely.")
+
+if __name__ == '__main__':
+    stream_pipeline()
