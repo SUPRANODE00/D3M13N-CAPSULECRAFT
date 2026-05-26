@@ -7,3 +7,4 @@ private_*.cfg
 *.enc
 internal_design_notes/
 local_only/
+logs/matrix_runtime.status
