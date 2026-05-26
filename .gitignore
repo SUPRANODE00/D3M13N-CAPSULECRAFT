@@ -8,3 +8,6 @@ private_*.cfg
 internal_design_notes/
 local_only/
 logs/matrix_runtime.status
+actions-runner/
+telemetry_logs/
+main
