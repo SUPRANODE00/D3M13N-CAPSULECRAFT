@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DEMIEN-CAPSULECRAFT: Source Radiograph</title>
+    <style>
+        body { background: #000; color: #0f0; font-family: monospace; }
+        .mesh { border: 1px solid #333; padding: 20px; }
+        .ep-channel { color: #f0f; }
+    </style>
+</head>
+<body>
+    <h1>SOURCE RADIOGRAPH: 24/7 RADIUS SWEEP</h1>
+    <div id="telemetry" class="mesh">Loading real-time mesh...</div>
+    <script>
+        // Fetches your telemetry from the Google Sheets Web App
+        async function fetchMesh() {
+            const res = await fetch('https://script.google.com/macros/s/AKfycbzQ9z0oV7mFIDv1yUwyJxl6umRPWCedYi1KtZj2-hl8FiPAUHW1i8Gw3w_Ox3SkojiS/exec');
+            const data = await res.json();
+            document.getElementById('telemetry').innerText = JSON.stringify(data, null, 2);
+        }
+        setInterval(fetchMesh, 5000);
+    </script>
+</body>
+</html>
