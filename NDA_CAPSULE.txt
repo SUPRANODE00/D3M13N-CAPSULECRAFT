@@ -1,0 +1,53 @@
+[PROJECT]
+LABEL="State-Craft as Sovereign"
+OWNER="Black Pillar (Erik Ivan Rivera)"
+
+[DOCUMENT]
+TYPE="Non-Disclosure & Non-Use Agreement"
+SCOPE="Review of technical, architectural, and conceptual materials related to State-Craft as Sovereign."
+
+[CONFIDENTIALITY]
+C1="All materials, summaries, and discussions are confidential."
+C2="No copying, reverse-engineering, or derivative systems without written consent."
+C3="All IP remains the exclusive property of the Owner."
+
+[USE_LIMITATION]
+U1="Use is limited to evaluation for investment, sponsorship, or strategic partnership."
+U2="No operational deployment or commercialization without a separate written agreement."
+
+[NO_WARRANTY]
+W1="Information is provided as-is, with no guarantee of performance or financial return."
+
+[ACKNOWLEDGMENT]
+A1="By reviewing, the Receiving Party agrees to these terms."
+
+
+[SOVEREIGN OWNERSHIP NOTICE]
+
+All works, capsules, architectures, signatures, seals, and derivative constructs
+contained herein are authored and owned by:
+
+    Erik Ivan Rivera
+    Operating Identity: Black Pillar
+
+This notice affirms sovereign authorship, identity continuity, and exclusive
+ownership over all technical, conceptual, symbolic, and structural works.
+
+Unauthorized reproduction, modification, distribution, or derivative creation
+is prohibited without explicit written consent from the Owner.
+
+This notice is binding upon publication and applies across all capsules,
+registries, repositories, and sovereign communications.
+
+[TRADEMARK & SIGNATURE PROTECTION]
+
+The marks, sigils, seals, and symbolic constructs associated with Black Pillar
+are protected expressions of identity and authorship. These include:
+
+• The Black Pillar Sovereign Seal
+• The Capsulecraft Signature
+• The Supranode00 Identity Mark
+• The Rendering Polarities Source Emblem
+
+These marks may not be copied, forged, or reproduced in any medium without
+explicit authorization from the Owner.

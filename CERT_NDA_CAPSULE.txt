@@ -1,0 +1,41 @@
+[CAPSULE CERTIFICATE]
+CAPSULE_NAME="NDA_CAPSULE"
+AUTHOR="Erik Ivan Rivera (Black Pillar)"
+LINEAGE="State-Craft as Sovereign"
+
+[DECLARATION]
+This certificate affirms that the capsule named "NDA_CAPSULE" is part of the
+State-Craft capsule lineage and is authored and owned by Erik Ivan Rivera
+(Black Pillar). It inherits the sovereign authorship, ownership, and
+trademark protections declared in the sovereign ownership notice.
+
+
+[SOVEREIGN OWNERSHIP NOTICE]
+
+All works, capsules, architectures, signatures, seals, and derivative constructs
+contained herein are authored and owned by:
+
+    Erik Ivan Rivera
+    Operating Identity: Black Pillar
+
+This notice affirms sovereign authorship, identity continuity, and exclusive
+ownership over all technical, conceptual, symbolic, and structural works.
+
+Unauthorized reproduction, modification, distribution, or derivative creation
+is prohibited without explicit written consent from the Owner.
+
+This notice is binding upon publication and applies across all capsules,
+registries, repositories, and sovereign communications.
+
+[TRADEMARK & SIGNATURE PROTECTION]
+
+The marks, sigils, seals, and symbolic constructs associated with Black Pillar
+are protected expressions of identity and authorship. These include:
+
+• The Black Pillar Sovereign Seal
+• The Capsulecraft Signature
+• The Supranode00 Identity Mark
+• The Rendering Polarities Source Emblem
+
+These marks may not be copied, forged, or reproduced in any medium without
+explicit authorization from the Owner.

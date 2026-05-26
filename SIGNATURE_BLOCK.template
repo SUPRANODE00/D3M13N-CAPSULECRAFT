@@ -1,0 +1,21 @@
+-----BEGIN STATE-CRAFT SIGNATURE BLOCK-----
+Version: SUPRANODE00-SOVEREIGN-SCHEMA-1
+
+[SUBJECT]
+LABEL="State-Craft as Sovereign"
+OWNER="Black Pillar (Erik Ivan Rivera)"
+BUNDLE_FILE="LEDGER_BUNDLE.bin"
+HASH_FILE="LEDGER_HASH.sha256"
+
+[INSTRUCTIONS]
+1="Generate a detached signature over LEDGER_BUNDLE.bin using your private key."
+2="Store the resulting signature as LEDGER_BUNDLE.bin.sig."
+3="Publish HASH_FILE and .sig together for external verification."
+
+[EXAMPLE:GPG]
+gpg --detach-sign --armor --output LEDGER_BUNDLE.bin.sig LEDGER_BUNDLE.bin
+
+[VERIFICATION]
+gpg --verify LEDGER_BUNDLE.bin.sig LEDGER_BUNDLE.bin
+sha256sum -c LEDGER_HASH.sha256
+-----END STATE-CRAFT SIGNATURE BLOCK-----

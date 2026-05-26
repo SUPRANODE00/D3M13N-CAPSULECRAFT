@@ -1,0 +1,26 @@
+name: Publish State-Craft Notice
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - INTERNATIONAL_NOTICE.raw
+      - INTERNATIONAL_NOTICE.txt
+      - LEDGER_HASH.sha256
+
+jobs:
+  publish-notice:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Show notice summary
+        run: |
+          echo "=== STATE-CRAFT NOTICE SNAPSHOT ==="
+          head -n 40 INTERNATIONAL_NOTICE.txt || echo "Notice file missing."
+
+      - name: Expose ledger hash
+        run: |
+          echo "=== LEDGER HASH ==="
+          cat LEDGER_HASH.sha256 || echo "No ledger hash present."
