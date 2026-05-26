@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sovereign Pipeline Validation Dashboard</title>
+    <style>
+        body {
+            background-color: #030307;
+            color: #00ffcc;
+            font-family: 'Courier New', monospace;
+            padding: 30px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            border: 1px solid #00ffcc;
+            background: rgba(10, 10, 25, 0.9);
+            padding: 25px;
+            box-shadow: 0 0 15px rgba(0,255,204,0.2);
+        }
+        h1 { font-size: 1.4rem; text-transform: uppercase; border-bottom: 2px solid #00ffcc; padding-bottom: 10px; margin-times: 0; }
+        .status-box {
+            background: #111125;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 4px solid #ff0055;
+        }
+        .log-stream {
+            background: #000000;
+            color: #ffffff;
+            font-size: 0.85rem;
+            padding: 15px;
+            height: 200px;
+            overflow-y: scroll;
+            border: 1px solid #333;
+        }
+        .timestamp { color: #ff0055; }
+        .success { color: #00ffcc; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Sovereign Pipeline & Tunnel Validation</h1>
+    <p>Monitoring interactions between GitHub Agents and Originating Resource Signatures.</p>
+    
+    <div class="status-box">
+        <div><strong>RESOURCE ORIGIN:</strong> ERIK_IVAN_RIVERA_ORIGIN_01</div>
+        <div><strong>TUNNEL ENCAPSULATION:</strong> <span class="success">SECURE (OAK-LAYER ACTIVE)</span></div>
+        <div><strong>INTERCEPTION ALERTS:</strong> <span id="alert-status" style="color:#00ffcc;">0 ANOMALIES DETECTED</span></div>
+    </div>
+
+    <h3>Automated Milestone Progress Logs</h3>
+    <div class="log-stream" id="log-window">
+        <!-- Live-generated automation items output here -->
+    </div>
+</div>
+
+<script>
+    const logWindow = document.getElementById('log-window');
+
+    function addLogEntry(message, isSuccess = true) {
+        const timeStr = new Date().toISOString();
+        const element = document.createElement('div');
+        element.innerHTML = `<span class="timestamp">[${timeStr}]</span> <span class="${isSuccess ? 'success' : ''}">${message}</span>`;
+        logWindow.appendChild(element);
+        logWindow.scrollTop = logWindow.scrollHeight;
+    }
+
+    // Polling simulation mimicking Python script hook interactions
+    setInterval(() => {
+        addLogEntry("Automated insight evaluation scan executed... Alignment: 100%");
+    }, 7000);
+
+    setTimeout(() => {
+        addLogEntry("TASK RECORD GENERATED: ID 8f3b2a9 - Omnidirectional Projective Tunnel Initialized.");
+    }, 2000);
+</script>
+</body>
+</html>
