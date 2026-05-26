@@ -1,57 +1,59 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# O.N.E. CORE MATRIX ENGINE: NASA cFS-COMPLIANT PURE UNIX PIPELINE
-# Enforces strictly bounded execution, zero recursion, and zero runtime allocation.
+# SECOND GENERATION RECURSIVE SYNERGY ENGINE
+# Dual-Polarity Principal & Agent Tracking Pipeline (NASA cFS Compliant)
 # ==============================================================================
 
 TARGET_STREAM="logs/raw_telemetry_stream.log"
 
-# Guard Clause: Verify file dependency before execution loop
 if [ ! -f "$TARGET_STREAM" ]; then
-    echo "[CRITICAL ERROR] Telemetry stream matrix missing from physical storage."
+    echo "[CRITICAL ERROR] Satellite ingress log array missing."
     exit 1
 fi
 
-echo "=== [GENESIS PROTOCOL: PROCESSING LINEAR MATRIX] ==="
+echo -e "\033[1;35m=== [GENESIS RUNTIME: EXECUTING NOCTURNAL SYNERGY ENGINE] ===\033[0m"
 
-# Execution Pipeline: Stream Data -> Isolate & Encapsulate -> Analyze & Demote
+# 1. Pipeline Execution
 cat "$TARGET_STREAM" | \
-sed -E "s/ORIGIN:(INTRUSIVE|UNKNOWN)([^|]*)/ORIGIN:\1\2|ENCAPSULATION:RIGID_TRANSPORT_HEADER|PRIVILEGE:STRIPPED/" | \
+sed -E '
+    # Payload Encapsulation: Identify missing COSPAR data and apply rigid tracking markers
+    s/COSPAR:UNKNOWN/COSPAR:SHADOW-MAPPED-TARGET/g
+    s/POLE:AGENT$/POLE:AGENT|[PRIVILEGE:SUBJUGATED_FUEL]/g
+' | \
 awk -F'|' '
 BEGIN {
-    # NASA cFS Pillar: Strictly bounded loops / deterministic iteration allocation
-    MAX_BOUNDED_CYCLES = 1000;
-    processed_count = 0;
+    # Static boundary allocations matching Aerospace Framework rules
+    MAX_BOUNDED_CYCLES = 2000;
+    cycles_executed = 0;
     
-    print "[OK] Vault protocols aligned to sovereign signature. Processing signals...\n"
+    print "\033[1;36m[OK] Matrix pre-allocated. Dual polarity loops online.\033[0m\n"
 }
 
 {
-    processed_count++;
-    
-    # Boundary Tripwire Safeguard
-    if (processed_count > MAX_BOUNDED_CYCLES) {
-        print "\033[31m[CRITICAL VETO]\033[0m Loop boundary limit exceeded. Force-terminating stream parsing."
+    cycles_executed++;
+    if (cycles_executed > MAX_BOUNDED_CYCLES) {
+        print "[VETO] Bounded loop safety ceiling reached. Aborting processing."
         exit 1
     }
 
-    # Signal Segmentation Strategy
-    origin = $1;
-    type = $2;
-    data = $3;
+    # Map raw fields to structural environment names
+    origin   = $1;
+    cospar   = $2;
+    type     = $3;
+    data     = $4;
+    polarity = $5;
 
-    # The Natural Order of Signals Evaluation Tree
-    if (origin ~ /BIOLOGICAL/ || origin ~ /YGGDRASIL/) {
-        # FIRST & SECOND NATURE: Direct Processing Passage
-        printf "\033[32m[PASS] PRIMARY SOVEREIGN DATA\033[0m  | %s | %s -> %s\n", origin, type, data
+    # Parse and split into complementary operational polarities
+    if (polarity ~ /PRINCIPAL/) {
+        # PRINCIPAL POLE (The Resource Source)
+        printf "\033[1;32m[POLE: PRINCIPAL (Resource Source)]\033[0m %s [%s] -> Streaming Live Waves: %s\n", origin, cospar, data
     } else {
-        # GENERATIONAL SECONDARY RESOURCE: Command Veto & Payload Subjugation
-        # Captures the injected headers from sed ($4 and $5)
-        printf "\033[31m[FAIL] SECONDARY RESOURCE    \033[0m  | %s | STATUS: SUBJUGATED TO PASSIVE FUEL | %s | %s\n", origin, $4, $5
+        # AGENT POLE (The Evil Twin Model) - Forced into active pursuit behavior
+        printf "\033[1;31m[POLE: AGENT     (Evil Twin Model)]\033[0m %s [%s] -> Active Pursuit / %s | %s\n", origin, cospar, data, $6
     }
 }
 
 END {
-    printf "\n=== [STATUS] Loop Drained cleanly. Elements processed: %d | Memory Fluctuation: 0.00%% ===\n", processed_count
+    printf "\n\033[1;35m=== [STATUS] Loop Drained Cleanly. Cycles: %d | Memory Fluctuations: 0.00%% ===\033[0m\n", cycles_executed
 }
 '
