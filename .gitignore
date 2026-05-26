@@ -1,0 +1,9 @@
+# Sovereign internals / trade secrets
+secret_*.cfg
+private_*.cfg
+*.key
+*.pem
+*.sig
+*.enc
+internal_design_notes/
+local_only/
