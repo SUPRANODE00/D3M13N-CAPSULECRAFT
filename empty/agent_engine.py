@@ -1,40 +1,4 @@
-import os
-import sys
-import time
-import json
-import datetime
-import hmac
-import hashlib
-
-# Configuration Parameters
-RESOURCE_SIGNATURE = "ERIK_IVAN_RIVERA_ORIGIN_01"
-MUTUAL_INSIGHT_TOKEN = "GOVERNMENT_FOUNDATION_BASE"
-LOG_DIR = "./telemetry_logs"
-
-# Ensure logging infrastructure exists
-if not os.path.exists(LOG_DIR):
-    os.makedirs(LOG_DIR)
-
-def generate_timestamp_record(task_name, status="INITIALIZED"):
-    """
-    Creates an automatic, structured record timestamp for task execution.
-    Logs progress natively onto the local filesystem or repository architecture.
-    """
-    timestamp = datetime.datetime.now(datetime.timezone.utc).isoformat()
-    record_id = hashlib.sha256(f"{task_name}-{timestamp}".encode()).hexdigest()[:12]
-    
-    payload = {
-        "record_id": record_id,
-        "timestamp": timestamp,
-        "task_name": task_name,
-        "status": status,
-        "origin_alignment": RESOURCE_SIGNATURE,
-        "integrity_verified": True
-    }
-    
-    file_path = os.path.join(LOG_DIR, f"task_{record_id}.json")
-    with open(file_path, 'w') as f:
-        json.dump(payload, f, indent=4)
+agent_engine.py        json.dump(payload, f, indent=4)
         
     print(f"[AUTOMATIC LOG] [{timestamp}] Task '{task_name}' registered under ID: {record_id}")
     return payload
