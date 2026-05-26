@@ -1,0 +1,101 @@
+version: '3.8'
+
+services:
+  zero-city-matrix:
+    image: nginx:alpine
+    container_name: zero_city_twin_engine
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    entrypoint: /bin/sh -c
+    cmd: >
+      "cat << 'EOF' > /usr/share/nginx/html/index.html
+      <!DOCTYPE html>
+      <html lang='en'>
+      <head>
+          <meta charset='UTF-8'>
+          <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+          <title>Zero-City Matrix</title>
+          <style>body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background-color: #05050a; }</style>
+      </head>
+      <body>
+      <div id='matrix-sandbox-container' style='position: relative; width: 100%; height: 100vh; background-color: #05050a; overflow: hidden;'>
+          <div id='twin-hud' style='position: absolute; top: 20px; left: 20px; z-index: 999; background: rgba(5, 5, 15, 0.9); padding: 20px; border: 1px solid #00ffcc; font-family: monospace; color: #00ffcc; font-size: 13px; width: 280px; box-shadow: 0 0 15px rgba(0,255,204,0.2);'>
+              <div style='font-weight: bold; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px;'>Twin Matrix Engine</div>
+              <div style='margin: 6px 0;'>PRINCIPAL (Resource): <span id='p-status' style='color: #ff0055; font-weight: bold;'>STREAMING</span></div>
+              <div style='margin: 6px 0;'>AGENT (Evil Twin Model): <span style='color:#ff0055; font-weight: bold;'>EXECUTING</span></div>
+              <div style='margin: 6px 0;'>FREQ: <span id='f-status' style='color: #ff0055; font-weight: bold;'>432 Hz</span></div>
+              <button id='energy-trigger' style='background: #00ffcc; color: #05050a; border: none; padding: 8px 12px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 12px; font-family: monospace; text-transform: uppercase;'>Inject Energy</button>
+          </div>
+          <div id='canvas-target' style='width: 100%; height: 100%;'></div>
+      </div>
+      <script src='https://cloudflare.com'></script>
+      <script>
+          const target = document.getElementById('canvas-target');
+          const scene = new THREE.Scene();
+          scene.fog = new THREE.FogExp2(0x05050a, 0.02);
+          const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+          camera.position.set(0, 1.5, 6);
+          const renderer = new THREE.WebGLRenderer({ antialias: true });
+          renderer.setSize(window.innerWidth, window.innerHeight);
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+          target.appendChild(renderer.domElement);
+          const geometry = new THREE.IcosahedronGeometry(1.6, 2);
+          const material = new THREE.MeshBasicMaterial({ color: 0xff0055, wireframe: true, transparent: true, opacity: 0.5 });
+          const evilTwin = new THREE.Mesh(geometry, material);
+          scene.add(evilTwin);
+          const count = 1500;
+          const geo = new THREE.BufferGeometry();
+          const pos = new Float32Array(count * 3);
+          const colors = new Float32Array(count * 3);
+          const cyan = new THREE.Color(0x00ffcc);
+          for (let i = 0; i < count; i++) {
+              const angle = (i / count) * Math.PI * 2 * 12;
+              const r = 2.2 + Math.random() * 1.0;
+              pos[i * 3] = Math.cos(angle) * r;
+              pos[i * 3 + 1] = (Math.random() - 0.5) * 3;
+              pos[i * 3 + 2] = Math.sin(angle) * r;
+              colors[i * 3] = cyan.r; colors[i * 3 + 1] = cyan.g; colors[i * 3 + 2] = cyan.b;
+          }
+          geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+          geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+          const mat = new THREE.PointsMaterial({ size: 0.05, vertexColors: true, transparent: true, opacity: 0.7, blending: THREE.AdditiveBlending });
+          const streams = new THREE.Points(geo, mat);
+          scene.add(streams);
+          let clock = new THREE.Clock(); let surge = 0;
+          document.getElementById('energy-trigger').addEventListener('click', function() {
+              surge = 1.0;
+              document.getElementById('f-status').innerText = Math.floor(Math.random() * 500 + 300) + ' Hz';
+              document.getElementById('p-status').innerText = 'SURGING DATA';
+              setTimeout(() => { document.getElementById('p-status').innerText = 'STREAMING'; }, 800);
+          });
+          function animate() {
+              requestAnimationFrame(animate);
+              const time = clock.getElapsedTime();
+              if (surge > 0) surge -= 0.02;
+              evilTwin.rotation.y = time * 0.15; evilTwin.rotation.x = time * 0.08;
+              const scale = 1 + (Math.sin(time * 4) * 0.04) + (surge * 0.6);
+              evilTwin.scale.set(scale, scale, scale);
+              streams.rotation.y = -time * 0.25;
+              const pArray = streams.geometry.attributes.position.array;
+              for (let i = 0; i < count; i++) { pArray[i * 3 + 1] += Math.sin(time + i) * 0.003 * (1 + surge * 4); }
+              streams.geometry.attributes.position.needsUpdate = true;
+              renderer.render(scene, camera);
+          }
+          window.addEventListener('resize', function() {
+              camera.aspect = window.innerWidth / window.innerHeight;
+              camera.updateProjectionMatrix();
+              renderer.setSize(window.innerWidth, window.innerHeight);
+          });
+          animate();
+      </script>
+      </body>
+      </html>
+      EOF
+      nginx -g 'daemon off;'"
+    networks:
+      - blackcorp_network
+
+networks:
+  blackcorp_network:
+    external: true
