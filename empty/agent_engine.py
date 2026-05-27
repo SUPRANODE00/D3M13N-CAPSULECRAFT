@@ -13,7 +13,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 
 # --- SECURITY CONTEXT CONFIGURATION ---
 # Define the shared secret configured in your GitHub Webhook settings
-WEBHOOK_SECRET = b"SUPER_SECRET_TUNNEL_PASSPHRASE_MASK"
+WEBHOOK_SECRET = b"I-R-1"
 LOG_DIR = "./telemetry_logs"
 
 # Ensure automated log infrastructure directories exist safely
