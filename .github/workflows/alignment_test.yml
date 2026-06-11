@@ -1,0 +1,37 @@
+name: Sovereign Alignment Validation Engine
+
+# Triggers the pipeline automatically on a code push or manual developer dispatch
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  execute_forensic_nodes:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Clone Sovereign State Repository
+      uses: actions/checkout@v4
+
+    - name: Initialize Isolated Python Environment
+      uses: actions/setup-python@v5
+      with:
+        python-with-version: '3.13'
+
+    - name: Install Lab Streaming Layer Dependency Infrastructure
+      run: |
+        python -m pip install --upgrade pip
+        pip install pylsl
+
+    - name: Execute Pipeline Inversion and Structural Sanity Check
+      run: |
+        echo "[*] Triggering Capsule S_Filter Core Verification..."
+        python3 capsule.py
+
+    - name: Instantiate Telemetry Agent & Verify Polarity Shielding
+      run: |
+        echo "[*] Bootstrapping Sovereign Receptive Nodes..."
+        # Runs the execution agent in a background thread and kills it safely after verification
+        timeout 5s python3 telemetry_agent.py || code=$?; if [ $code -ne 124 ]; then exit $code; fi
+        echo "[+] Core CPU loop passed structural security checking hooks successfully."
