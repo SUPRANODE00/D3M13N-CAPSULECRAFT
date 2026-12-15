@@ -1,23 +1,78 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#07111f"><title>AXIS-09 Operational System</title>
-<link rel="stylesheet" href="assets/system.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D3M13N 𖤐 CAPSULECRAFT — Independent Browser · Independent Search Engine · Connected Intelligence</title>
+<meta name="description" content="D3M13N CAPSULECRAFT: independent browser, search engine, discovery intelligence and continuity infrastructure, built in the open by Erik Ivan Rivera.">
+<style>
+:root{color-scheme:dark;--bg:#070b14;--panel:#0d1526;--line:#22345c;--text:#e8eefc;--muted:#9db1d8;--gold:#e8c15a;--cyan:#57d7ff}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(1000px 500px at 50% -10%,#16264d,var(--bg));color:var(--text);line-height:1.55}
+a{color:var(--cyan)}header,main,footer{max-width:960px;margin:0 auto;padding:24px 20px}
+.eyebrow{letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-size:.8rem}
+h1{font-size:clamp(2rem,6vw,3.4rem);margin:.2em 0}h2{margin-top:2em}
+.tagline{font-size:clamp(1.05rem,3vw,1.35rem);color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:24px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{margin-top:0;color:var(--gold)}
+.search{display:flex;gap:10px;margin:28px 0 8px}
+.search input{flex:1;padding:14px 16px;border-radius:999px;border:1px solid var(--line);background:#0a1120;color:var(--text);font-size:1rem}
+.search button{padding:14px 22px;border-radius:999px;border:0;background:var(--gold);color:#141414;font-weight:700;cursor:pointer}
+.note{color:var(--muted);font-size:.9rem}
+#results{list-style:none;padding:0}#results li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.75rem;color:var(--muted);margin-left:8px}
+footer{color:var(--muted);border-top:1px solid var(--line);margin-top:40px}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to main content</a>
-<header class="topbar"><a class="brand" href="index.html" aria-label="AXIS-09 home"><span class="brand-mark">A9</span><span><strong>AXIS-09</strong><small>Operational System</small></span></a><nav aria-label="Primary"><a class="active" href="index.html">Command</a><a href="pages/radar.html">Radar</a><a href="pages/map.html">Map</a><a href="pages/academy.html">Academy</a><a href="pages/registry.html">Registry</a></nav><button class="icon-button" id="a11y" aria-label="Accessibility settings" aria-expanded="false">Aa</button></header>
-<aside class="a11y-panel" id="a11y-panel" aria-label="Accessibility settings" hidden><label>Text size <input id="text-size" type="range" min="90" max="130" value="100"></label><button id="contrast">High contrast</button><button id="motion">Reduce motion</button></aside>
-<main id="main"><section class="hero"><div><p class="eyebrow">HOUSTON / GLOBAL OPERATIONS</p><h1>One system.<br><em>Five divisions.</em></h1><p>A unified browser operational layer for spatial mapping, radar coordination, training, trust registry, and continuity.</p></div><div class="pulse-card" aria-label="System status"><span class="status-dot"></span><b>ALL SYSTEMS ACTIVE</b><div class="metric"><span>Nodes</span><strong id="node-count">13</strong></div><div class="metric"><span>Signal</span><strong>Verified</strong></div><div class="metric"><span>UTC</span><strong id="utc">--:--:--</strong></div></div></section>
-<section aria-labelledby="divisions"><div class="section-heading"><div><p class="eyebrow">COMMAND DIRECTORY</p><h2 id="divisions">Operational divisions</h2></div><span class="live">LIVE</span></div><div class="division-grid">
-<a class="division cyan" href="pages/radar.html"><span>01</span><h3>Daemon Radar</h3><p>Controlled patrol, geofence, telemetry and City pipeline.</p><b>Open division →</b></a>
-<a class="division red" href="pages/map.html"><span>02</span><h3>Spatial Map</h3><p>Houston and global node visualization with tactical overlays.</p><b>Open division →</b></a>
-<a class="division amber" href="pages/academy.html"><span>03</span><h3>AXIS Academy</h3><p>Training paths, doctrine, vector math and security labs.</p><b>Open division →</b></a>
-<a class="division green" href="pages/registry.html"><span>04</span><h3>Trust Registry</h3><p>Identity, continuity, audit, provenance and access status.</p><b>Open division →</b></a>
-<a class="division violet" href="pages/radar.html#city"><span>05</span><h3>Urban Systems</h3><p>Road lanes, traffic, buildings and responder reserve locations.</p><b>Open division →</b></a>
-</div></section>
-<section class="console-grid" aria-label="Operational summary"><article><h2>Active posture</h2><dl><div><dt>Mode</dt><dd>Hybrid operations</dd></div><div><dt>Geofence</dt><dd>Houston primary</dd></div><div><dt>Continuity</dt><dd>Standby verified</dd></div></dl></article><article><h2>Recent activity</h2><ul class="activity" id="activity"><li><time>NOW</time> Operational shell initialized</li><li><time>SYNC</time> Node inventory available</li><li><time>READY</time> All divisions routed</li></ul></article></section></main>
-<footer><span>AXIS-09 / D3M13N CAPSULECRAFT</span><span>Public operational interface · no live surveillance</span></footer>
-<script src="assets/system.js"></script>
-</body></html>
+<header>
+<p class="eyebrow">SUPRANODE00 · Houston, Texas</p>
+<h1>D3M13N 𖤐 CAPSULECRAFT</h1>
+<p class="tagline">Independent Browser · Independent Search Engine · Connected Intelligence</p>
+<p>Independent browser, search engine, discovery intelligence and continuity infrastructure — built in the open by Erik Ivan Rivera, DBA D3M13N 𖤐 CAPSULECRAFT.</p>
+<form class="search" id="search-form" role="search">
+<label class="note" for="q" style="align-self:center">Discovery</label>
+<input id="q" name="q" type="search" placeholder="Search the CAPSULECRAFT index…" autocomplete="off">
+<button type="submit">Search</button>
+</form>
+<p class="note">Prototype: this searches a small curated index in your browser only. No query leaves this page, and nothing is tracked. The full search engine is a roadmap milestone — labelled honestly, never faked as live.</p>
+<ul id="results" aria-live="polite"></ul>
+</header>
+<main>
+<section class="grid" aria-label="Platform layers">
+<article class="card"><h3>Independent Browser</h3><p>A browser experience under the project's own identity and control, developed in stages from web prototypes toward a standalone client.</p></article>
+<article class="card"><h3>Independent Search Engine</h3><p>Discovery and search on the project's own indexing and ranking work — starting with transparent, curated, client-side discovery.</p></article>
+<article class="card"><h3>Connected Intelligence</h3><p>Capsule identity envelopes, trust registry, continuity sync, and the AXIS-09 spatial layer binding browser and search together.</p></article>
+</section>
+<h2>Build with us</h2>
+<p>Developers, collaborators, and sponsors are welcome. Start with the <a href="https://github.com/SUPRANODE00/D3M13N-CAPSULECRAFT/blob/main/ROADMAP.md">roadmap</a>, read <a href="https://github.com/SUPRANODE00/D3M13N-CAPSULECRAFT/blob/main/CONTRIBUTING.md">how to contribute</a>, or pick an <a href="https://github.com/SUPRANODE00/D3M13N-CAPSULECRAFT/issues">open issue</a>.</p>
+<h2>Honest state labels</h2>
+<p>Live, verified, cached, simulated, unavailable — kept distinct. Simulated surfaces are never presented as live systems, and this page collects no telemetry, location, or identity data.</p>
+</main>
+<footer>Erik Ivan Rivera, DBA D3M13N 𖤐 CAPSULECRAFT · <a href="https://github.com/SUPRANODE00/D3M13N-CAPSULECRAFT">GitHub repository</a></footer>
+<script>
+const INDEX=[
+ {t:"D3M13N CAPSULECRAFT repository",u:"https://github.com/SUPRANODE00/D3M13N-CAPSULECRAFT",d:"Flagship public repository: browser, search engine, connected intelligence.",k:"capsulecraft browser search repository github"},
+ {t:"Roadmap",u:"https://github.com/SUPRANODE00/D3M13N-CAPSULECRAFT/blob/main/ROADMAP.md",d:"Versioned milestones for browser, search, and continuity.",k:"roadmap milestones plan release"},
+ {t:"Contributing",u:"https://github.com/SUPRANODE00/D3M13N-CAPSULECRAFT/blob/main/CONTRIBUTING.md",d:"How developers and collaborators join the build.",k:"contribute developer collaborator sponsor pull request"},
+ {t:"Open issues",u:"https://github.com/SUPRANODE00/D3M13N-CAPSULECRAFT/issues",d:"Open contribution opportunities, including good first issues.",k:"issues tasks good first issue help wanted"},
+ {t:"AXIS-09 / rf-network",u:"https://github.com/SUPRANODE00/rf-network",d:"AXIS-09 operational system: nine divisions, spatial operations, continuity.",k:"axis-09 spatial radar divisions houston"},
+ {t:"DS Daemon Radar",u:"https://supranode00.github.io/ds-daemon-radar/",d:"Daemon radar player and console over an improvised 3D Houston.",k:"radar daemon houston map geofence"},
+ {t:"Security policy",u:"https://github.com/SUPRANODE00/D3M13N-CAPSULECRAFT/blob/main/SECURITY.md",d:"Private vulnerability reporting and consent-first principles.",k:"security vulnerability report privacy consent"}
+];
+const form=document.getElementById('search-form'),q=document.getElementById('q'),out=document.getElementById('results');
+function run(term){
+ const words=term.toLowerCase().split(/\s+/).filter(Boolean);
+ const hits=INDEX.map(e=>({e,s:words.reduce((a,w)=>a+((e.t+' '+e.d+' '+e.k).toLowerCase().includes(w)?1:0),0)}))
+   .filter(x=>!words.length||x.s>0).sort((a,b)=>b.s-a.s);
+ out.innerHTML=hits.length?hits.map(({e})=>`<li><a href="${e.u}">${e.t}</a><span class="badge">curated index</span><br>${e.d}</li>`).join('')
+   :'<li>No matches in the curated index yet. Try “browser”, “search”, or “contribute”.</li>';
+}
+form.addEventListener('submit',ev=>{ev.preventDefault();run(q.value)});
+q.addEventListener('input',()=>run(q.value));
+run('');
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+name: Contribution proposal
+description: Propose work on the browser, search engine, or connected intelligence layers
+title: "[proposal] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What do you want to build or fix?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why does it matter for CAPSULECRAFT?
+    validations:
+      required: true
+  - type: textarea
+    id: verify
+    attributes:
+      label: How will it be verified?
+      description: Tests, demo, screenshots, or measurable criteria.
+    validations:
+      required: true

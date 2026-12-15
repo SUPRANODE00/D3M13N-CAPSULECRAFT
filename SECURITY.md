@@ -1,15 +1,21 @@
-SECURITY.md
-
 # Security Policy
 
-The H3L1x Crucible Edge project prioritizes the integrity of sovereign grounding signals and the protection of connected resource models.
+## Reporting a vulnerability
 
-## Reporting Vulnerabilities
-If you discover a security vulnerability within the H3L1x architecture, please report it privately to the maintainer:
-* **Founder/Maintainer:** Erik Ivan Rivera
-* **Reporting:** Open a private discussion or contact directly via the repository owner profile.
+Please report security issues privately, not in a public issue:
 
-## Security Protocols
-- **Sovereign Anchor:** All handshakes require cryptographic token validation.
-- **Guardrail Enforcement:** The 30-second integrity window is non-negotiable; breaches trigger immediate process termination.
-- **Data Isolation:** All pulse telemetry is contained within the capsule to prevent unauthorized sequence sniffing.
+- Use GitHub's private vulnerability reporting for this repository if enabled (**Security → Report a vulnerability**), or
+- Contact the maintainer, **Erik Ivan Rivera (SUPRANODE00)**, through the repository owner profile.
+
+Include what you found, how to reproduce it, and the impact you believe it has. Do not include other people's personal data or any credentials in a report.
+
+## Scope and principles
+
+- **No credentials in this repository.** Secrets are entered only through secure storage or directly on the server by the maintainer — never in code, config examples, issues, or chat.
+- **Consent-first telemetry.** No telemetry frame, location, or identity data is collected or shown without explicit, revocable consent.
+- **Honest state labels.** Live, verified, cached, simulated, and unavailable are kept distinct; simulated surfaces are never presented as live.
+- **Approval gates stand.** Deployments, merges, and integrations require the maintainer's explicit approval; they are not auto-approved.
+
+## Supported versions
+
+Until the first tagged release, only the current `main` branch is supported. After `v0.1.0`, the latest release and `main` are supported.
