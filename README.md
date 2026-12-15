@@ -1,150 +1,60 @@
-<<<<<<< HEAD
-SUPRANODE00
-H3L1x Crucible Edge — Sovereign Mesh Orchestration Node
-Architected & Forged by Erik Ivan Rivera  
-Founder — Luciio Star Rebel  
-Identity Protocol — D3M13N 𖤐 CAPSULECRAFT
+# D3M13N 𖤐 CAPSULECRAFT
 
-Overview
-SUPRANODE00 is the primary sovereign orchestration node for a multi‑layer mesh architecture integrating:
+**Independent Browser · Independent Search Engine · Connected Intelligence**
 
-Closed‑loop telemetry engines
+Independent browser, search engine, discovery intelligence and continuity infrastructure — built in the open by **Erik Ivan Rivera, DBA D3M13N 𖤐 CAPSULECRAFT** ([@SUPRANODE00](https://github.com/SUPRANODE00)).
 
-Geofence‑anchored signal gateways
+- **Project website:** https://supranode00.github.io/D3M13N-CAPSULECRAFT/
+- **Repository:** https://github.com/SUPRANODE00/D3M13N-CAPSULECRAFT
+- **Status:** Active development. The browser and search engine are being built milestone by milestone; this repository is the public home for the work, its prototypes, and its continuity infrastructure. Nothing here claims a finished browser or a live web-scale search index yet — see the [roadmap](ROADMAP.md) for what exists, what is next, and what is still a goal.
 
-PLL‑synchronized mesh oscillators
+## What this is
 
-Collective‑agent trust registries
+D3M13N 𖤐 CAPSULECRAFT is an independent platform effort with three connected layers:
 
-Capsule‑based identity envelopes
+1. **Independent Browser** — a browser experience under the project's own identity and control, developed in stages from web-based prototypes toward a standalone client.
+2. **Independent Search Engine** — discovery and search built on the project's own indexing and ranking work, starting with curated, transparent, client-side discovery and growing toward a real crawler/index pipeline.
+3. **Connected Intelligence** — the continuity layer that binds the first two together: capsule-based identity envelopes, trust registry, telemetry and signal models, spatial/AXIS-09 operations, and provenance for every node and agent.
 
-Extensible bridge modules for cross‑domain routing
+## What is in this repository today
 
-This node acts as the Crucible Edge — the furnace boundary where physical signals, digital models, and sovereign identity converge into a unified operational matrix.
+This repository already contains the working foundation the public identity is built on:
 
-Core Identity
-Owner: Erik Ivan Rivera
+| Area | Examples in this repo |
+| --- | --- |
+| Web interface | `index.html` — public project site (GitHub Pages) |
+| Identity & trust | `CAPSULE_REGISTRY.cfg`, `trust_validator.py`, `trust_registry/` |
+| Continuity & sync | `continuity_sync.py`, `sync_matrix.sh`, `bridge.js` |
+| Mesh / signal models | `mesh_envelope_oscillator.py`, `signal_pll.py`, `pll_mesh.py`, `radius_shield.py` |
+| Node & geofence services | `earth_node_server.py`, `kml_geofence_gateway.py`, `deploy_sovereign_nodes.py` |
+| Diagnostics | `envelope_diagnostic.py`, `verify_capsules.sh`, `node_inventory.log` |
+| Automation | `.github/workflows/` — validation, compliance and Pages deployment |
 
-Brand: Luciio Star Rebel
+Related public work by the same owner includes AXIS-09 (`SUPRANODE00/rf-network`), DS Daemon Radar, and Houston 3D Maps. Those repositories keep their own histories; this one is the flagship public identity.
 
-Protocol: D3M13N 𖤐 CAPSULECRAFT
+## For developers
 
-Node Class: SUPRANODE / Sovereign Mesh Anchor
+- Start with [ROADMAP.md](ROADMAP.md) — milestones for browser, search, and connected intelligence.
+- Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+- Open contribution opportunities are tracked as [issues](https://github.com/SUPRANODE00/D3M13N-CAPSULECRAFT/issues), including `good first issue` tasks.
+- Security reports: see [SECURITY.md](SECURITY.md). Never commit credentials, tokens, or private identifiers.
 
-Purpose: Establish grounding, continuity, and trust‑validated signal flow across distributed agents.
+## For collaborators and sponsors
 
-Repository Structure
-Root Components
-blackcorp_edge_manifest.json  
-Defines the sovereign manifest, telemetry anchors, and mesh identity vectors.
+CAPSULECRAFT is presented as a collaborative engineering initiative, not only a concept. Developers, researchers, designers, and sponsors who want to help build an independent browser and search stack are welcome:
 
-bridge.js  
-Implements the Extensibility Bridge, MeshMonitor, and ShadowAgent for cross‑domain routing.
+- Pick an open issue, or propose a milestone in an issue first so work does not collide.
+- Sponsorship and support options are listed in `.github/FUNDING.yml` when configured by the maintainer.
+- Attribution matters here: contributions are credited, and the project identity remains D3M13N 𖤐 CAPSULECRAFT.
 
-continuity_sync.py  
-Synchronizes continuity anchors, telemetry engines, and envelope vectors.
+## Honest state labels
 
-deploy_sovereign_nodes.py  
-CI/CD pipeline for sovereign node deployment and compliance guard arrays.
+This project labels its work plainly: **live**, **verified**, **cached**, **simulated**, or **unavailable**. Simulated and demo surfaces are never presented as live systems, and no telemetry, location, or identity data is collected from visitors by the public website.
 
-earth_node_server.py  
-Registers geofence gateways, oscillators, and environmental tracking modules.
+## License
 
-mesh_envelope_oscillator.py  
-Core PLL‑driven mesh oscillator for envelope propagation.
+No open-source license has been granted yet. Until a `LICENSE` file is added by the maintainer, all rights are reserved by Erik Ivan Rivera, DBA D3M13N 𖤐 CAPSULECRAFT. Contributions are accepted under the terms in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-mesh_envelope_tracker.py  
-Tracks envelope state, geospatial sweeps, and node‑to‑node propagation.
+## Attribution
 
-post_collective.py  
-Collective agent state mechanics and trust‑aligned decision propagation.
-
-radius_shield.py  
-Implements radius‑sync reconciliation and shielded boundary enforcement.
-
-signal_pll.py / verify_pll.py  
-Phase‑locked loop synchronizers for mesh signal alignment.
-
-trust_validator.py  
-Trust‑validation engine for agent history and sovereign compliance.
-
-Tracking & Diagnostics
-node_inventory.log  
-Real‑time inventory of active nodes, oscillators, and envelope states.
-
-envelope_diagnostic.py  
-Diagnostic suite for envelope integrity and mesh health.
-
-geo_sweep.sh  
-Executes geospatial sweep routines for boundary verification.
-
-nts_stream.sh  
-NTS (Network Time Sync) path configuration and stream alignment.
-
-Trust Registry
-Located in /trust_registry/, this module governs:
-
-Collective agent identity
-
-Trust‑weighted decision propagation
-
-Historical validation
-
-Sovereign compliance scoring
-
-It forms the backbone of the D3M13N 𖤐 CAPSULECRAFT trust‑alignment protocol.
-
-Sovereign Grounding Layer
-SUPRANODE00 establishes:
-
-Physical grounding via geofence anchors
-
-Signal grounding via PLL‑synchronized oscillators
-
-Identity grounding via capsule‑based signatures
-
-Continuity grounding via envelope synchronization
-
-This ensures that every signal, node, and agent is traceable, authenticated, and sovereign‑aligned.
-
-Crucible Edge Protocol
-The H3L1x Crucible Edge defines the boundary where:
-
-Raw telemetry enters the mesh
-
-Identity envelopes are stamped
-
-Trust vectors are validated
-
-Twin‑coupled physical/model states are synchronized
-
-This is the operational furnace where SUPRANODE00 forges continuity.
-
-Attribution
-Architect: Erik Ivan Rivera  
-Brand: Luciio Star Rebel  
-Identity Protocol: D3M13N 𖤐 CAPSULECRAFT  
-Institution: Houston Community College (HCC)
-
-License
-This repository is released under a sovereign‑aligned open license.
-(You may specify MIT, Apache‑2.0, or a custom sovereign license.)
-
-
-
-
-
-# H3L1x Crucible Edge
-*Architected and Forged by Erik Ivan Rivera (Luciio Star Rebel)*
-
-This capsule provides a sovereign grounding layer for secure network signals. 
-Identity authenticated via D3M13N 𖤐 CAPSULECRAFT protocol.
-
-### Attribution
-**Owner:** Erik Ivan Rivera (HCC ID: w215747346)
-**Brand:** Luciio Star Rebel / D3M13N 𖤐 CAPSULECRAFT
-
-<img src="blob:chrome-untrusted://media-app/1cc50df5-e317-4acc-9b13-c7939d887727" alt="Copilot_20260525_124829.png"/>
-=======
-# Satan-City-s-Zap-Labs
->>>>>>> e1e1595 (Initial commit)
+**Erik Ivan Rivera, DBA D3M13N 𖤐 CAPSULECRAFT** · SUPRANODE00 · Houston, Texas
